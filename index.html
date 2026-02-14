@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Valentine’s Day, Princess Vicky 💜</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #121212;
+      color: #f0e6f6;
+      font-family: 'Georgia', serif;
+      overflow-x: hidden;
+      overflow-y: hidden;
+    }
+
+    .container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .page {
+      display: none;
+      max-width: 800px;
+      animation: fade 1s ease-in-out;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    .buttons {
+      margin-top: 2rem;
+    }
+
+    button {
+      background: #f0e6f6;
+      color: #121212;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      margin: 0 1rem;
+      font-size: 1.1rem;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #d9b3ff;
+      color: #121212;
+    }
+
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 1.5rem;
+      color: #ff6bcb;
+      animation: float 7s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg);}
+      100% { transform: translateY(-10vh) rotate(360deg);}
+    }
+
+    .verse {
+      font-style: italic;
+      margin-top: 1rem;
+      color: #d3b3ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts"></div>
+  <div class="container">
+    <!-- Page 1 -->
+    <div class="page active">
+      <p>My beautiful princess Vicky, even though miles separate us, your brilliance and smile light up my days more than I can say. I remember when we met on that TikTok live, talking about AI and dreaming about a world where we could share endless laughter and ideas. You’re so smart and amazing that sometimes I wonder how someone as incredible as you can even exist. I hope today, this little webpage becomes a small token of how much you mean to me, making you giggle and blush as you read my heart. 💜</p>
+      <p class="verse">“I thank my God every time I remember you.” – Philippians 1:3</p>
+    </div>
+
+    <!-- Page 2 -->
+    <div class="page">
+      <p>Princess, your dedication to your schoolwork amazes me. Even when life is overwhelming and your schedule is full, you carry yourself with grace and intelligence. I admire how you chase your dreams, and I hope I can be a tiny light of joy amidst all your hard work. I imagine us laughing together, sharing silly moments, and creating memories that feel like home, even when we’re far apart.</p>
+      <p class="verse">“Whatever you do, work heartily, as for the Lord and not for men.” – Colossians 3:23</p>
+    </div>
+
+    <!-- Page 3 -->
+    <div class="page">
+      <p>Vicky, you’re more than just beautiful on the outside. Your heart, your mind, your soul shine brighter than a thousand stars. I want you to know that every thought of you makes me smile uncontrollably, and I hope reading this makes you blush and feel as special as you truly are. You’re my princess, my joy, my inspiration, and even from afar, your presence fills my world with magic.</p>
+      <p class="verse">“You are altogether beautiful, my darling; there is no flaw in you.” – Song of Solomon 4:7</p>
+    </div>
+
+    <!-- Page 4 -->
+    <div class="page">
+      <p>Sometimes, I imagine the little things: your laugh, the way you get excited over a meme, the way your eyes light up when you talk about something you love. Those moments stay in my heart and remind me that distance is just a number. You’re worth every second of my patience and every heartfelt word I write here for you, my beautiful princess.</p>
+      <p class="verse">“A joyful heart is good medicine, but a crushed spirit dries up the bones.” – Proverbs 17:22</p>
+    </div>
+
+    <!-- Page 5 -->
+    <div class="page">
+      <p>Princess Vicky, I hope this message makes you feel like the incredible woman you are: smart, funny, beautiful, and unstoppable. I wish I could give you the world, but for now, I offer these words, my heart, and a promise that I will always be here, cheering for you, laughing with you, and making you feel as loved as you deserve.</p>
+      <p class="verse">“Let all that you do be done in love.” – 1 Corinthians 16:14</p>
+    </div>
+
+    <!-- Page 6 -->
+    <div class="page">
+      <p>Even from afar, I dream of the day we can meet in person and laugh until our cheeks hurt. Until then, let these words be a bridge across the miles, my beautiful princess. May this Valentine’s Day make you giggle, blush, and maybe even tear up happy tears, knowing someone out there admires you, cherishes you, and thinks you’re absolutely unforgettable.</p>
+      <p class="verse">“Above all, love each other deeply, because love covers over a multitude of sins.” – 1 Peter 4:8</p>
+    </div>
+
+    <!-- Page 7 -->
+    <div class="page">
+      <p>Vicky, my princess, remember this always: even if life gets busy and overwhelming, even if the distance feels far, my heart is yours. You’ve left a mark that no one else could ever touch. I hope these pages make you feel my love and devotion, making you laugh, blush, and maybe even fall just a little bit more in love with our connection every time you read them. 💜</p>
+      <p class="verse">“And now these three remain: faith, hope and love. But the greatest of these is love.” – 1 Corinthians 13:13</p>
+    </div>
+
+    <div class="buttons">
+      <button id="prev">Previous</button>
+      <button id="next">Next</button>
+    </div>
+  </div>
+
+  <script>
+    const pages = document.querySelectorAll('.page');
+    const nextBtn = document.getElementById('next');
+    const prevBtn = document.getElementById('prev');
+    let current = 0;
+
+    function showPage(index) {
+      pages.forEach((page, i) => page.classList.remove('active'));
+      pages[index].classList.add('active');
+    }
+
+    nextBtn.addEventListener('click', () => {
+      current = (current + 1) % pages.length;
+      showPage(current);
+    });
+
+    prevBtn.addEventListener('click', () => {
+      current = (current - 1 + pages.length) % pages.length;
+      showPage(current);
+    });
+
+    // Floating hearts
+    const heartsContainer = document.querySelector('.hearts');
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerText = '💜';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 2 + 1) + 'rem';
+      heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 10000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+</body>
+</html>
